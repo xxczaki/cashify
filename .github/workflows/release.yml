@@ -18,6 +18,10 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    # Only main can use this environment, and npm only accepts releases that come from it.
+    environment:
+      name: npm
+      deployment: false
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v5
